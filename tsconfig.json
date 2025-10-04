@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+      "allowSyntheticDefaultImports": true,
+      "composite": true,
+      "declaration": true,
+      "esModuleInterop": true,
+      "incremental": true,
+      "jsx": "react",
+      "module": "esnext",
+      "moduleResolution": "node",
+      "noEmitOnError": true,
+      "noImplicitAny": true,
+      "noImplicitReturns": true,
+      "preserveWatchOutput": true,
+      "resolveJsonModule": true,
+      "outDir": "lib",
+      "rootDir": "src",
+      "strict": true,
+      "strictNullChecks": true,
+      "target": "es2018",
+      "types": [],
+      "lib": ["ES2018", "DOM", "ES2020.Intl"],
+      "skipLibCheck": true
+    },
+    "include": ["src/*"],
+    "references": []
+  }

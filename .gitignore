@@ -1,0 +1,7 @@
+/node_modules
+/.yarn
+/.ipynb_checkpoints
+venv
+lib
+pipeshift_jupyterlab_theme/__pycache__
+pipeshift_jupyterlab_theme/labextension

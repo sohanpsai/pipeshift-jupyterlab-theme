@@ -1,0 +1,58 @@
+/*
+  Pipeshift JupyterLab Theme - Main Entry Point
+  Version: 0.1.0
+  Author: Pipeshift
+  License: MIT
+*/
+
+/* Import base variables and theme files */
+@import url("./variables.css");
+@import url("./dark.css");
+@import url("./light.css");
+
+/* Theme registration CSS - this helps JupyterLab identify the themes */
+:root {
+  --pipeshift-theme-version: "0.1.0";
+}
+
+.jp-ThemedContainer tt,
+.jp-ThemedContainer code,
+.jp-ThemedContainer kbd,
+.jp-ThemedContainer samp,
+.jp-ThemedContainer pre {
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: var(--jp-code-line-height);
+}
+
+.jp-FileBrowser-toolbar
+  .jp-ToolbarButtonComponent[data-command="launcher:create"] {
+  width: 50px;
+  border-radius: var(--ps-border-radius-md);
+}
+
+.jp-ThemedContainer button {
+  border-radius: var(--ps-border-radius-md);
+  cursor: pointer;
+}
+
+.jp-FileBrowser-toolbar
+  .jp-ToolbarButtonComponent[data-command="launcher:create"]
+  svg
+  path {
+  fill: white !important;
+  stroke: white !important;
+}
+
+.lm-DockPanel-tabBar .lm-TabBar-tab .lm-TabBar-tabIcon svg *,
+.lm-TabBar-tab.lm-mod-drag-image .lm-TabBar-tabIcon svg *,
+.lm-TabPanel-tabBar .lm-TabBar-tab .lm-TabBar-tabIcon svg * {
+  fill: #898989 !important;
+  stroke: #898989 !important;
+}
+
+.ͼ2 .cm-gutters {
+  background-color: transparent;
+  color: #6c6c6c;
+  border: 0px solid transparent;
+}

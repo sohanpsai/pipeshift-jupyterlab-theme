@@ -1,0 +1,252 @@
+/*
+  Pipeshift JupyterLab Theme Variables
+  Organized by component for easy future customization
+*/
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ======================================
+   CORE BRAND COLORS
+   ====================================== */
+
+:root {
+  /* Brand Colors */
+  --ps-accent-color: #8A38F5;
+  --ps-accent-hover: #7A2FE5;
+  --ps-accent-active: #6A26D5;
+}
+
+/* ======================================
+   LIGHT THEME VARIABLES
+   ====================================== */
+
+[data-jp-theme-light='true'] {
+  /* Core Colors */
+  --ps-primary-bg: #FFFFFF;
+  --ps-primary-text: #181D27;
+  --ps-border-color: #616161;
+  --ps-border-light: #E1E1E1;
+  --ps-border-medium: #C1C1C1;
+  
+  /* Secondary Colors */
+  --ps-secondary-bg: #F8F9FA;
+  --ps-tertiary-bg: #F1F3F4;
+  --ps-hover-bg: #F5F5F5;
+  --ps-selected-bg: #E8F0FE;
+  --ps-secondary-text: #5F6368;
+  --ps-muted-text: #9AA0A6;
+  
+  /* Status Colors */
+  --ps-success-color: #137333;
+  --ps-warning-color: #E8710A;
+  --ps-error-color: #D33B01;
+  --ps-info-color: #1A73E8;
+  
+  /* Code Editor Colors */
+  --ps-editor-bg: #FFFFFF;
+  --ps-editor-line-number: #9AA0A6;
+  --ps-editor-cursor: #181D27;
+  --ps-editor-selection: #E8F0FE;
+  --ps-editor-active-line: #F8F9FA;
+  
+  /* Notebook Cell Colors */
+  --ps-cell-bg: #FFFFFF;
+  --ps-cell-border: #E1E1E1;
+  --ps-cell-selected-border: var(--ps-accent-color);
+  --ps-cell-hover-bg: #F8F9FA;
+  --ps-cell-prompt-bg: #F1F3F4;
+  --ps-cell-output-bg: #FFFFFF;
+  
+  /* File Browser Colors */
+  --ps-filebrowser-bg: #FFFFFF;
+  --ps-filebrowser-header-bg: #F8F9FA;
+  --ps-filebrowser-hover-bg: #F5F5F5;
+  --ps-filebrowser-selected-bg: #E8F0FE;
+  --ps-filebrowser-border: #E1E1E1;
+  
+  /* Terminal Colors */
+  --ps-terminal-bg: #FFFFFF;
+  --ps-terminal-text: #181D27;
+  --ps-terminal-cursor: var(--ps-accent-color);
+  --ps-terminal-selection: #E8F0FE;
+  
+  /* Toolbar Colors */
+  --ps-toolbar-bg: #F8F9FA;
+  --ps-toolbar-border: #E1E1E1;
+  --ps-toolbar-button-hover: #F1F3F4;
+  --ps-toolbar-button-active: #E8F0FE;
+  
+  /* Menu Colors */
+  --ps-menu-bg: #FFFFFF;
+  --ps-menu-border: #E1E1E1;
+  --ps-menu-hover-bg: #F5F5F5;
+  --ps-menu-selected-bg: #E8F0FE;
+  --ps-menu-separator: #E1E1E1;
+  
+  /* Status Bar Colors */
+  --ps-statusbar-bg: #F8F9FA;
+  --ps-statusbar-text: #5F6368;
+  --ps-statusbar-border: #E1E1E1;
+  
+  /* Tab Colors */
+  --ps-tab-bg: #F1F3F4;
+  --ps-tab-active-bg: #FFFFFF;
+  --ps-tab-hover-bg: #E8F0FE;
+  --ps-tab-border: #E1E1E1;
+  --ps-tab-text: #5F6368;
+  --ps-tab-active-text: #181D27;
+  
+  /* Sidebar Colors */
+  --ps-sidebar-bg: #F8F9FA;
+  --ps-sidebar-border: #E1E1E1;
+  --ps-sidebar-header-bg: #F1F3F4;
+}
+
+/* ======================================
+   DARK THEME VARIABLES
+   ====================================== */
+
+[data-jp-theme-light='false'] {
+  /* Core Colors */
+  --ps-primary-bg: #131314;
+  --ps-primary-text: #ECECED;
+  --ps-border-color: #898989;
+  --ps-border-light: #404040;
+  --ps-border-medium: #606060;
+  
+  /* Secondary Colors */
+  --ps-secondary-bg: #1E1E1F;
+  --ps-tertiary-bg: #2A2A2B;
+  --ps-hover-bg: #353536;
+  --ps-selected-bg: #3C3C3D;
+  --ps-secondary-text: #B3B3B3;
+  --ps-muted-text: #8A8A8A;
+  
+  /* Status Colors */
+  --ps-success-color: #34A853;
+  --ps-warning-color: #FBBC04;
+  --ps-error-color: #EA4335;
+  --ps-info-color: #4285F4;
+  
+  /* Code Editor Colors */
+  --ps-editor-bg: #131314;
+  --ps-editor-line-number: #8A8A8A;
+  --ps-editor-cursor: #ECECED;
+  --ps-editor-selection: #3C3C3D;
+  --ps-editor-active-line: #1E1E1F;
+  
+  /* Notebook Cell Colors */
+  --ps-cell-bg: #131314;
+  --ps-cell-border: #404040;
+  --ps-cell-selected-border: var(--ps-accent-color);
+  --ps-cell-hover-bg: #1E1E1F;
+  --ps-cell-prompt-bg: #2A2A2B;
+  --ps-cell-output-bg: #1E1E1F;
+  
+  /* File Browser Colors */
+  --ps-filebrowser-bg: #131314;
+  --ps-filebrowser-header-bg: #1E1E1F;
+  --ps-filebrowser-hover-bg: #2A2A2B;
+  --ps-filebrowser-selected-bg: #3C3C3D;
+  --ps-filebrowser-border: #404040;
+  
+  /* Terminal Colors */
+  --ps-terminal-bg: #131314;
+  --ps-terminal-text: #ECECED;
+  --ps-terminal-cursor: var(--ps-accent-color);
+  --ps-terminal-selection: #3C3C3D;
+  
+  /* Toolbar Colors */
+  --ps-toolbar-bg: #1E1E1F;
+  --ps-toolbar-border: #404040;
+  --ps-toolbar-button-hover: #2A2A2B;
+  --ps-toolbar-button-active: #3C3C3D;
+  
+  /* Menu Colors */
+  --ps-menu-bg: #1E1E1F;
+  --ps-menu-border: #404040;
+  --ps-menu-hover-bg: #2A2A2B;
+  --ps-menu-selected-bg: #3C3C3D;
+  --ps-menu-separator: #404040;
+  
+  /* Status Bar Colors */
+  --ps-statusbar-bg: #1E1E1F;
+  --ps-statusbar-text: #B3B3B3;
+  --ps-statusbar-border: #404040;
+  
+  /* Tab Colors */
+  --ps-tab-bg: #2A2A2B;
+  --ps-tab-active-bg: #131314;
+  --ps-tab-hover-bg: #3C3C3D;
+  --ps-tab-border: #404040;
+  --ps-tab-text: #B3B3B3;
+  --ps-tab-active-text: #ECECED;
+  
+  /* Sidebar Colors */
+  --ps-sidebar-bg: #1E1E1F;
+  --ps-sidebar-border: #404040;
+  --ps-sidebar-header-bg: #2A2A2B;
+}
+
+/* ======================================
+   TYPOGRAPHY VARIABLES
+   ====================================== */
+
+:root {
+  /* Font Families */
+  --ps-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ps-mono-font: menlo, consolas, 'DejaVu Sans Mono', monospace;
+  
+  /* Font Sizes */
+  --ps-font-size-xs: 11px;
+  --ps-font-size-sm: 12px;
+  --ps-font-size-base: 13px;
+  --ps-font-size-md: 14px;
+  --ps-font-size-lg: 16px;
+  --ps-font-size-xl: 18px;
+  --ps-font-size-xxl: 24px;
+  
+  /* Font Weights */
+  --ps-font-weight-light: 300;
+  --ps-font-weight-normal: 400;
+  --ps-font-weight-medium: 500;
+  --ps-font-weight-semibold: 600;
+  --ps-font-weight-bold: 700;
+  
+  /* Line Heights */
+  --ps-line-height-tight: 1.2;
+  --ps-line-height-base: 1.4;
+  --ps-line-height-relaxed: 1.6;
+}
+
+/* ======================================
+   SPACING VARIABLES
+   ====================================== */
+
+:root {
+  /* Spacing Scale */
+  --ps-spacing-xs: 4px;
+  --ps-spacing-sm: 8px;
+  --ps-spacing-md: 12px;
+  --ps-spacing-lg: 16px;
+  --ps-spacing-xl: 24px;
+  --ps-spacing-xxl: 32px;
+  --ps-spacing-xxxl: 48px;
+  
+  /* Border Radius */
+  --ps-border-radius-sm: 4px;
+  --ps-border-radius-md: 6px;
+  --ps-border-radius-lg: 8px;
+  --ps-border-radius-xl: 12px;
+  
+  /* Shadows */
+  --ps-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --ps-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --ps-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  
+  /* Transition */
+  --ps-transition-fast: 150ms ease-in-out;
+  --ps-transition-base: 250ms ease-in-out;
+  --ps-transition-slow: 350ms ease-in-out;
+}

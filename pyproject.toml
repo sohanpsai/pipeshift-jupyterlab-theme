@@ -1,0 +1,96 @@
+[build-system]
+requires = [
+    "hatchling>=1.5.0",
+    "jupyterlab>=4.4.5,<5",
+    "hatch-nodejs-version>=0.3",
+    "hatch-jupyter-builder>=0.5"
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipeshift-jupyterlab-theme"
+version = "0.1.0"
+readme = "README.md"
+license = { file = "LICENSE" }
+description = "Pipeshift custom themes for JupyterLab"
+authors = [{name = "Pipeshift", email = "info@pipeshift.com"}]
+keywords = ["Jupyter", "JupyterLab", "JupyterLab4", "theme"]
+classifiers = [
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "jupyterlab>=4.4.5,<5",
+]
+## dynamic removed; URLs are statically defined below
+requires-python = ">=3.8"
+
+[project.urls]
+Homepage = "https://github.com/pipeshift/pipeshift-jupyterlab-theme"
+Bug-Reports = "https://github.com/pipeshift/pipeshift-jupyterlab-theme/issues"
+Repository = "https://github.com/pipeshift/pipeshift-jupyterlab-theme.git"
+
+[tool.hatch.version]
+source = "nodejs"
+
+[tool.hatch.version.nodejs]
+path = "package.json"
+
+[tool.hatch.metadata.hooks.nodejs]
+fields = ["urls"]
+
+[tool.hatch.build.targets.sdist]
+artifacts = ["pipeshift_jupyterlab_theme/labextension"]
+exclude = [".github", "binder"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"pipeshift_jupyterlab_theme/labextension" = "share/jupyter/labextensions/pipeshift-jupyterlab-theme"
+"install.json" = "share/jupyter/labextensions/pipeshift-jupyterlab-theme/install.json"
+
+[tool.hatch.build.hooks.version]
+source = "nodejs"
+path = "pipeshift_jupyterlab_theme/_version.py"
+
+[tool.hatch.build.hooks.jupyter-builder]
+dependencies = ["hatch-jupyter-builder>=0.5"]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = [
+    "pipeshift_jupyterlab_theme/labextension/static/style.js",
+    "pipeshift_jupyterlab_theme/labextension/package.json",
+]
+skip-if-exists = ["pipeshift_jupyterlab_theme/labextension/static/style.js"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+build_cmd = "build:prod"
+npm = ["jlpm"]
+
+[tool.hatch.build.hooks.jupyter-builder.editable-build-kwargs]
+build_cmd = "install:extension"
+npm = ["jlpm"]
+source_dir = "src"
+build_dir = "pipeshift_jupyterlab_theme/labextension"
+
+[tool.jupyter-releaser.options]
+version_cmd = "hatch version"
+
+[tool.jupyter-releaser.hooks]
+before-build-npm = [
+    "python -m pip install 'jupyterlab>=4.4.5,<5'",
+    "jlpm",
+    "jlpm build:prod"
+]
+before-build-python = ["jlpm clean:all"]
+
+[tool.check-wheel-contents]
+ignore = ["W002"]
