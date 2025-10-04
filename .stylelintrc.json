@@ -1,0 +1,27 @@
+{
+  "extends": [
+    "stylelint-config-standard",
+    "stylelint-config-recommended"
+  ],
+  "plugins": [
+    "stylelint-prettier",
+    "stylelint-csstree-validator"
+  ],
+  "rules": {
+    "prettier/prettier": null,
+    "csstree/validator": true,
+    "selector-class-pattern": null,
+    "color-hex-length": null,
+    "color-function-notation": null,
+    "alpha-value-notation": null,
+    "number-max-precision": null,
+    "comment-whitespace-inside": null,
+    "rule-empty-line-before": null,
+    "custom-property-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": null,
+    "length-zero-no-unit": null,
+    "value-keyword-case": null
+  }
+}

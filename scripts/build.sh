@@ -29,7 +29,7 @@ echo "📦 Installing dependencies..."
 npm install
 
 echo "🧹 Cleaning previous builds..."
-npm run clean:all
+npm run clean:lib && npm run clean:labextension && npm run clean:lintcache
 
 echo "🔨 Building TypeScript..."
 npm run build:lib:prod
